@@ -1,4 +1,5 @@
 const ledColor = document.getElementById("led-color");
+const ledLight = document.getElementById("led-light");
 
 const hexToRGB = (hex) => {
   const red = parseInt(hex.slice(1, 3), 16);
@@ -27,7 +28,11 @@ const setColor = async (rgb) => {
 };
 
 ledColor.addEventListener("change", async (e) => {
-  const rgb = hexToRGB(e.target.value);
+  const hex = e.target.value;
+
+  ledLight.style.fill = hex;
+
+  const rgb = hexToRGB(hex);
 
   const response = await setColor(rgb);
 
