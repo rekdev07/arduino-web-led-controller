@@ -1,9 +1,15 @@
 import serial
 import time
+import os
 from flask import Flask, request
 from flask_cors import CORS
+from dotenv import load_dotenv
 
-arduino = serial.Serial(port='/dev/ttyUSB0', baudrate=9600, timeout=2)
+load_dotenv()
+
+ARDUINO_PORT = os.getenv("ARDUINO_PORT")
+
+arduino = serial.Serial(port=ARDUINO_PORT, baudrate=9600, timeout=2)
 time.sleep(2)
 
 app = Flask(__name__)
