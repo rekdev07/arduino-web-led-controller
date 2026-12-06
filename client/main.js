@@ -9,7 +9,7 @@ const hexToRGB = (hex) => {
 };
 
 const setColor = async (rgb) => {
-  const request = await fetch("http://127.0.0.1:5000/api/set/", {
+  const request = await fetch(config.apiUrl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
