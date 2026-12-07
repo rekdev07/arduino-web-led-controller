@@ -5,35 +5,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 
 <body>
-    <svg width="120" height="120" viewBox="0 0 120 120" version="1.1" id="svg1" xmlns="http://www.w3.org/2000/svg"
-        xmlns:svg="http://www.w3.org/2000/svg">
-        <defs id="defs1" />
-        <g id="layer1">
-            <rect
-                style="opacity:1;fill:#666666;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
-                id="rect5" width="8.2285719" height="23.314283" x="42.171425" y="96.685715" ry="1.3714286" />
-            <rect
-                style="opacity:1;fill:#666666;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
-                id="rect7" width="8.2285719" height="23.314283" x="69.599998" y="96.685715" ry="1.3714286" />
-            <path id="led-light"
-                d="M 60,0 A 34.285714,30.857142 0 0 0 25.714286,30.857142 v 68.57143 H 94.285714 V 30.857142 A 34.285714,30.857142 0 0 0 60,0 Z" />
-            <rect
-                style="opacity:1;fill:#f2f2f2;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
-                id="rect3" width="27.42857" height="34.285709" x="46.285713" y="54.171425" ry="4.1142859" />
-            <rect
-                style="opacity:1;fill:#666666;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
-                id="rect8" width="8.2285719" height="23.314283" x="55.885715" y="96.685715" ry="1.3714286" />
-            <rect
-                style="opacity:1;fill:#333333;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
-                id="rect4" width="79.542854" height="15.085714" x="20.228573" y="84.34285" ry="4.1142859" />
-        </g>
-    </svg>
+    <div class="content">
+        <svg width="120" height="120" viewBox="0 0 120 120" version="1.1" id="svg1" xmlns="http://www.w3.org/2000/svg"
+            xmlns:svg="http://www.w3.org/2000/svg">
+            <defs id="defs1" />
+            <g id="layer1">
+                <rect
+                    style="opacity:1;fill:#666666;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
+                    id="rect5" width="8.2285719" height="23.314283" x="42.171425" y="96.685715" ry="1.3714286" />
+                <rect
+                    style="opacity:1;fill:#666666;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
+                    id="rect7" width="8.2285719" height="23.314283" x="69.599998" y="96.685715" ry="1.3714286" />
+                <path id="led-light"
+                    style="opacity:1;mix-blend-mode:normal;fill-opacity:1;fill:white;transition:0.5s;stroke:#cccccc;stroke-width:2.00001;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+                    d="M 60,1.000005 A 33.591429,30.236447 0 0 0 26.408571,31.236452 V 98.428559 H 93.591429 V 31.236452 A 33.591429,30.236447 0 0 0 60,1.000005 Z" />
+                <rect
+                    style="opacity:1;fill:#cccccc;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
+                    id="rect3" width="27.42857" height="34.285709" x="46.285713" y="54.171425" ry="4.1142859" />
+                <rect
+                    style="opacity:1;fill:#666666;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
+                    id="rect8" width="8.2285719" height="23.314283" x="55.885715" y="96.685715" ry="1.3714286" />
+                <rect
+                    style="opacity:1;fill:#333333;fill-opacity:1;stroke-width:0;stroke-linecap:round;stroke-linejoin:round"
+                    id="rect4" width="79.542854" height="15.085714" x="20.228573" y="84.34285" ry="4.1142859" />
+            </g>
+        </svg>
 
-    <label for="led-color"></label>
-    <input type="color" name="led-color" id="led-color">
+        <div class="controls">
+            <label for="led-color">Select a color:</label>
+            <input type="color" name="led-color" id="led-color" value="#000000">
+        </div>
+    </div>
 
     <script src="config.js"></script>
     <script src="main.js"></script>
