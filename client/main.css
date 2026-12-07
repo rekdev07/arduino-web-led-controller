@@ -7,3 +7,21 @@
 body {
     font-family: sans-serif;
 }
+
+.content {
+    padding-top: 5em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2em;
+}
+
+.controls {
+    display: flex;
+    gap: 0.7em;
+}
+
+.led-icon {
+    width: auto;
+    height: 200px;
+}
