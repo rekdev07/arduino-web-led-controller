@@ -1,84 +1,60 @@
-import serial
-import time
-import os
+from core import Database, Preferences, Arduino
+from core.utils import rgb_object_to_str, load_json, object_to_str
+from config import Config
+
 from flask import Flask, request
 from flask_cors import CORS
-from dotenv import load_dotenv
-from tinydb import TinyDB, Query
 
-# Initialize TinyDB
-db = TinyDB("db.json")
+arduino = Arduino(Config.ARDUINO_STATIC_PORT, 9600, 2)
+arduino.connect()
 
-# Get environment variables
-load_dotenv()
-ARDUINO_PORT = os.getenv("ARDUINO_PORT")
-
-# Open serial connection and set default color
-arduino = serial.Serial(port=ARDUINO_PORT, baudrate=9600, timeout=2)
-time.sleep(2)
-
-# Initialize Flask app with CORS
 app = Flask(__name__)
 CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 
-# Utils
-def get_rgb_str(red, green, blue):
-    return f"{red},{green},{blue}"
-
-
-# Persistence operations
-def store_color(rgb):
-    db.truncate()
-    db.insert({"type": "storedColor", "rgb": rgb})
-
-
-def get_stored_color():
-    Persistent = Query()
-    return db.search(Persistent.type == "storedColor")[0]["rgb"]
-
-
-# Sends the value via the serial connection
-def write_read(x):
-    arduino.write(bytes(x, 'utf-8'))
-    arduino.flush()
-    data = arduino.readline()
-    return data
-
-
-# Routes
 @app.get("/api/get/")
 def get_color():
-    return get_stored_color()
+    database = Database(Config.DATABASE)
+    database.connect()
+
+    preferences = Preferences(database)
+
+    color = load_json(preferences.retrieve("color"))
+
+    database.close()
+
+    return color
 
 
 @app.post("/api/set/")
 def set_color():
+    database = Database(Config.DATABASE)
+    database.connect()
+
+    preferences = Preferences(database)
+
     rgb = request.json
 
-    red = rgb["red"]
-    green = rgb["green"]
-    blue = rgb["blue"]
+    preferences.store_or_update("color", object_to_str(rgb))
+    database.close()
 
-    store_color(rgb)
+    color_string = rgb_object_to_str(rgb)
 
-    color_string = get_rgb_str(red, green, blue)
-
-    write_read(color_string)
+    arduino.send_message_with_response(color_string)
 
     return rgb
 
 
 def init():
-    storedRGB = get_stored_color()
+    database = Database(Config.DATABASE)
+    database.connect()
 
-    red = storedRGB["red"]
-    green = storedRGB["green"]
-    blue = storedRGB["blue"]
+    preferences = Preferences(database)
 
-    print(get_rgb_str(red, green, blue))
+    color = load_json(preferences.retrieve("color"))
+    database.close()
 
-    write_read(get_rgb_str(red, green, blue))
+    arduino.send_message_with_response(rgb_object_to_str(color))
 
 
 init()
